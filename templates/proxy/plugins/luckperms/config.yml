@@ -3,7 +3,7 @@ server: proxy
 storage-method: postgresql
 
 data:
-  address: 10.43.0.50:5432
+  address: postgres.mythicisland.internal:5432
   database: luckperms
   username: luckperms
   password: '{{ secrets.LUCKPERMS_DB_PASSWORD }}'

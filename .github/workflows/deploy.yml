@@ -78,13 +78,23 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
+          SSH_PORT="${SSH_PORT:-2222}"
           mkdir -p ~/.ssh
           echo "$SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p "${SSH_PORT:-22}" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<'CONFIG'
+          Host *
+            ControlMaster auto
+            ControlPath ~/.ssh/cm-%C
+            ControlPersist 15m
+            ServerAliveInterval 30
+          CONFIG
+          chmod 600 ~/.ssh/config
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          ssh -p "$SSH_PORT" -fN "$SSH_USER@$SSH_HOST"
           echo "REMOTE=$SSH_USER@$SSH_HOST" >> "$GITHUB_ENV"
-          echo "RSYNC_RSH=ssh -p ${SSH_PORT:-22}" >> "$GITHUB_ENV"
-          echo "SSH_PORT=${SSH_PORT:-22}" >> "$GITHUB_ENV"
+          echo "RSYNC_RSH=ssh -p $SSH_PORT" >> "$GITHUB_ENV"
+          echo "SSH_PORT=$SSH_PORT" >> "$GITHUB_ENV"
 
       - name: sync templates
         run: |

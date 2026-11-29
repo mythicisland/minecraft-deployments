@@ -6,7 +6,7 @@ paths:
       server-port: %port%
       max-players: %max-players%
       velocity-secret: "%forwarding-secret%"
-      queue-grpc-host: "10.43.0.52"
+      queue-grpc-host: "queue.mythicisland.internal"
       queue-grpc-port: "4564"
       queue-nats-url: "nats://nats.mythicisland.internal:4222"
       queue-nats-user: "mythicisland"
