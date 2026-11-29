@@ -90,7 +90,7 @@ jobs:
             ServerAliveInterval 30
           CONFIG
           chmod 600 ~/.ssh/config
-          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          ssh-keyscan -t ed25519 -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
           ssh -p "$SSH_PORT" -fN "$SSH_USER@$SSH_HOST"
           echo "REMOTE=$SSH_USER@$SSH_HOST" >> "$GITHUB_ENV"
           echo "RSYNC_RSH=ssh -p $SSH_PORT" >> "$GITHUB_ENV"
