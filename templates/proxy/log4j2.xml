@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="warn" shutdownHook="disable">
+  <Filters>
+    <RegexFilter regex=".*\[initial connection\].*read timed out.*" onMatch="DENY" onMismatch="NEUTRAL"/>
+  </Filters>
+  <Appenders>
+    <TerminalConsole name="TerminalConsole">
+      <PatternLayout pattern="[%d{HH:mm:ss} %level]: %msg%n%xEx"/>
+    </TerminalConsole>
+    <RollingRandomAccessFile name="File" fileName="logs/latest.log"
+                             filePattern="logs/%d{yyyy-MM-dd}-%i.log.gz">
+      <PatternLayout pattern="[%d{HH:mm:ss}] [%t/%level]: %msg%n%xEx"/>
+      <Policies>
+        <TimeBasedTriggeringPolicy/>
+        <OnStartupTriggeringPolicy/>
+      </Policies>
+    </RollingRandomAccessFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="TerminalConsole"/>
+      <AppenderRef ref="File"/>
+    </Root>
+  </Loggers>
+</Configuration>
