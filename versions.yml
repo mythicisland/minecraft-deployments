@@ -1,8 +1,8 @@
 lobby:
-  version: 0.0.10
+  version: 0.0.12
   blueprint: lobby
 proxy:
-  version: "0.0.2"
+  version: "0.0.3"
   template: proxy
 battle:
   version: "0.0.3"
